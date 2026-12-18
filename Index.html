@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(circle,#102d49,#030813 75%);
+ color:#dff8ff;font-family:Arial,sans-serif;
+ min-height:100vh;text-align:center;padding:25px;
+}
+h1{letter-spacing:9px;font-weight:300;margin-top:35px}
+.small{color:#54cfff;letter-spacing:3px;font-size:11px}
+.hud{
+ width:270px;height:270px;border:2px solid #269bca;
+ border-radius:50%;margin:55px auto 25px;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 35px #168bc966,inset 0 0 35px #168bc944;
+ position:relative;
+}
+.hud:before{
+ content:"";position:absolute;inset:17px;
+ border:1px dashed #5bdcff;border-radius:50%;
+ animation:spin 20s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{
+ width:125px;height:125px;border-radius:50%;
+ background:radial-gradient(circle,#24648a,#06172a);
+ border:2px solid #7be8ff;color:white;
+ font-size:65px;font-weight:200;
+ box-shadow:0 0 30px #38caff88;
+ cursor:pointer;z-index:2;
+}
+button{
+ background:#09263b;color:#9cecff;
+ border:1px solid #36bce9;border-radius:9px;
+ padding:14px;margin:6px;cursor:pointer;
+}
+button:active{background:#174b69}
+#status{color:#67dcff;letter-spacing:3px;font-size:12px}
+.panel{
+ max-width:500px;margin:25px auto;padding:20px;
+ border:1px solid #246080;border-radius:12px;
+ background:#071727;
+}
+#output{min-height:45px;line-height:1.5}
+input{
+ width:70%;padding:13px;background:#071727;
+ color:white;border:1px solid #3285a8;border-radius:8px;
+}
+</style>
+</head>
+<body>
+<div class="small">STARK INDUSTRIES</div>
+<h1>J.A.R.V.I.S.</h1>
+<div class="small">PERSONAL AI ASSISTANT</div>
+
+<div class="hud">
+<button class="core" onclick="listen()">J</button>
+</div>
+
+<div id="status">SYSTEM STANDBY</div>
+
+<div class="panel">
+<div class="small">JARVIS CONSOLE</div>
+<p id="output">Good evening. All systems are initialised.</p>
+</div>
+
+<button onclick="listen()">ACTIVATE VOICE</button>
+<button onclick="systemInfo()">SYSTEM INFO</button>
+
+<div class="panel">
+<input id="message" placeholder="Type a message...">
+<button onclick="sendMessage()">SEND</button>
+</div>
+
+<script>
+function reply(text){
+ document.getElementById("output").textContent=text;
+}
+function systemInfo(){
+ reply("JARVIS interface online. Voice input is browser-dependent. AI connection is the next development stage.");
+}
+function sendMessage(){
+ let text=document.getElementById("message").value.trim();
+ if(!text)return;
+ reply("Message received: "+text+". My AI brain has not been connected yet.");
+ document.getElementById("message").value="";
+}
+function listen(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+  document.getElementById("status").textContent="VOICE UNAVAILABLE";
+  reply("This browser does not support voice recognition. Try Safari.");
+  return;
+ }
+ let recognition=new Speech();
+ recognition.lang="en-GB";
+ recognition.onstart=()=>{
+  document.getElementById("status").textContent="LISTENING...";
+  reply("I'm listening.");
+ };
+ recognition.onresult=(event)=>{
+  let words=event.results[0][0].transcript;
+  reply("You said: "+words+". AI response capability is coming next.");
+  document.getElementById("status").textContent="INPUT RECEIVED";
+ };
+ recognition.onerror=()=>{
+  document.getElementById("status").textContent="VOICE ERROR";
+  reply("Please check microphone permissions and try again.");
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
